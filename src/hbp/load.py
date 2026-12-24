@@ -1,6 +1,7 @@
 """Load the pt1 seizure recordings (MNE sample or OpenNeuro) and their BIDS seizure events."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import mne
@@ -49,17 +50,26 @@ def good_brain_channels(channels_tsv: Path) -> list[str]:
     return ch.loc[(ch["type"] == "ECOG") & (ch["status"] == "good"), "name"].tolist()
 
 
-def seizure_times(events_tsv: Path) -> tuple[float, float]:
-    """Return (onset_s, offset_s) from the BIDS events file.
+START_WORDS = re.compile(r"\bonset\b|\bsz event\b|\bsz start\b|^start$|^sz$", re.IGNORECASE)
+END_WORDS = re.compile(r"\boffset\b|\bsz end\b|\belectrographic end\b|\bseizure over\b|^end$", re.IGNORECASE)
+NOT_START = re.compile(r"clinical|poss", re.IGNORECASE)
 
-    Labels differ between recordings ("onset", "definite onset", "AD1-3 onset"),
-    so any label that contains the word is accepted, but there must be exactly one.
+
+def seizure_times(events_tsv: Path | str) -> tuple[float, float]:
+    """Return (onset_s, offset_s) from a BIDS events file (path or web address).
+
+    Hospitals label the start and end in different ways ("onset", "SZ EVENT", "eeg sz start").
+    The start is the first label in START_WORDS, skipping "clinical onset" (when symptoms show,
+    which is later than the brain signal) and "possible" ones. The end is the first label in
+    END_WORDS after that. If either is missing we stop instead of guessing.
     """
-    ev = pd.read_csv(events_tsv, sep="\t")
-    times = []
-    for word in ("onset", "offset"):
-        hits = ev.loc[ev["trial_type"].str.contains(rf"\b{word}\b", case=False, na=False), "onset"]
-        if len(hits) != 1:
-            raise ValueError(f"expected one '{word}' event in {events_tsv}, found {len(hits)}")
-        times.append(float(hits.iloc[0]))
-    return times[0], times[1]
+    ev = pd.read_csv(events_tsv, sep="\t").sort_values("onset")
+    label = ev["trial_type"].astype(str).str.strip()
+    starts = ev.loc[label.map(lambda x: bool(START_WORDS.search(x)) and not NOT_START.search(x)), "onset"]
+    if starts.empty:
+        raise ValueError("no clear seizure start")
+    onset = float(starts.iloc[0])
+    ends = ev.loc[label.map(lambda x: bool(END_WORDS.search(x))) & (ev["onset"] > onset), "onset"]
+    if ends.empty:
+        raise ValueError("no clear seizure end")
+    return onset, float(ends.iloc[0])
