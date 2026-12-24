@@ -7,6 +7,7 @@ How the heart and brain change during a seizure: heart-rate variability and hear
 pip install -r requirements.txt
 python scripts/run-pt1.py
 python scripts/run-hep.py
+python scripts/heart-rate-change.py
 python -m pytest
 ```
 
@@ -16,6 +17,15 @@ python -m pytest
 
 - [x] Step 1: heart rate and heart-rate variability before, during and after a seizure. Each beat is compared with the patient's own normal beat, and a window is left empty when less than half of it has a readable ECG.
 - [x] Step 2: heartbeat-evoked potentials (HEP), the brain's response to each heartbeat, tested against averages around fake heartbeats and checked for leaked ECG and for the pulse.
+- [x] Step 3: find every seizure in the dataset with a readable ECG (`scripts/find-clean-ecg.py`, result in `tables/clean-ecg.csv`) and compare heart rate before and during, across patients.
+- [ ] Step 4: heartbeat-evoked potentials in all usable seizures.
+
+## What step 3 found across patients
+
+- 32 of 106 seizures, from 16 of 35 patients, have an ECG that is readable for at least half of the minute before and half of the seizure, with 50 or more good beats in each.
+- Heart rate rises during the seizure in all 16 patients, by 26 beats per minute on average (95 % confidence interval 17 to 35, range 3 to 52).
+- 36 seizures could not be checked: 23 have no clear end label, 2 no clear start, 8 no ECG channel and 3 files are empty.
+- Seizures with a lot of movement tend to lose their ECG, so the usable ones may be the calmer ones.
 
 ## What step 2 found in pt1
 

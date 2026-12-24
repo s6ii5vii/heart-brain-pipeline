@@ -1,0 +1,107 @@
+seizure,patient,seizure_s,brain_channels,beats_before,coverage_before,HR_before,beats_during,coverage_during,HR_during,usable,note
+sub-jh101 run-01,sub-jh101,20.925,107.0,14.0,0.012,,6.0,0.0,,False,
+sub-jh101 run-02,sub-jh101,209.025,107.0,15.0,0.0,,39.0,0.009,,False,
+sub-jh101 run-03,sub-jh101,20.925,107.0,15.0,0.0,,2.0,0.0,,False,
+sub-jh101 run-04,sub-jh101,25.875,107.0,8.0,0.0,,6.0,0.0,,False,
+sub-jh102 run-01,sub-jh102,274.17,113.0,44.0,0.255,,98.0,0.054,,False,
+sub-jh102 run-02,sub-jh102,167.226,113.0,69.0,0.972,70.242,190.0,0.714,89.984,True,
+sub-jh102 run-03,sub-jh102,120.042,113.0,71.0,0.986,71.242,112.0,0.585,86.262,True,
+sub-jh102 run-04,sub-jh102,,,,,,,,,False,no clear seizure end
+sub-jh102 run-05,sub-jh102,,,,,,,,,False,no clear seizure end
+sub-jh102 run-06,sub-jh102,,,,,,,,,False,no clear seizure end
+sub-jh103 run-01,sub-jh103,,,,,,,,,False,no clear seizure end
+sub-jh103 run-02,sub-jh103,133.032,88.0,38.0,0.248,,78.0,0.285,,False,
+sub-jh103 run-03,sub-jh103,120.888,88.0,72.0,0.785,82.996,80.0,0.275,,False,
+sub-jh104 run-01,sub-jh104,,,,,,,,,False,no clear seizure end
+sub-jh104 run-02,sub-jh104,,,,,,,,,False,no clear seizure end
+sub-jh104 run-03,sub-jh104,,,,,,,,,False,no clear seizure end
+sub-jh104 run-04,sub-jh104,,,,,,,,,False,no clear seizure end
+sub-jh104 run-05,sub-jh104,,,,,,,,,False,no clear seizure end
+sub-jh104 run-06,sub-jh104,,,,,,,,,False,no clear seizure end
+sub-jh105 run-01,sub-jh105,,,,,,,,,False,no clear seizure end
+sub-jh105 run-02,sub-jh105,,,,,,,,,False,no clear seizure end
+sub-jh105 run-03,sub-jh105,,,,,,,,,False,no clear seizure end
+sub-jh105 run-04,sub-jh105,,,,,,,,,False,no clear seizure end
+sub-jh105 run-05,sub-jh105,,,,,,,,,False,no clear seizure end
+sub-jh106 run-01,sub-jh106,,,,,,,,,False,no clear seizure end
+sub-jh108 run-01,sub-jh108,,,,,,,,,False,no clear seizure end
+sub-jh108 run-02,sub-jh108,,,,,,,,,False,no clear seizure end
+sub-jh108 run-03,sub-jh108,,,,,,,,,False,no clear seizure end
+sub-jh108 run-04,sub-jh108,,,,,,,,,False,no clear seizure end
+sub-jh108 run-05,sub-jh108,,,,,,,,,False,no clear seizure end
+sub-jh108 run-06,sub-jh108,,,,,,,,,False,no clear seizure end
+sub-pt01 run-01,sub-pt01,85.87,84.0,65.0,0.798,71.418,48.0,0.189,,False,
+sub-pt01 run-02,sub-pt01,87.73,84.0,77.0,0.901,78.839,23.0,0.124,,False,
+sub-pt01 run-03,sub-pt01,163.99,84.0,61.0,0.611,73.658,47.0,0.06,,False,
+sub-pt01 run-04,sub-pt01,92.07,84.0,87.0,0.993,86.595,130.0,0.83,92.62,True,
+sub-pt10 run-01,sub-pt10,148.676,55.0,46.0,0.966,63.074,250.0,0.964,103.014,False,
+sub-pt10 run-02,sub-pt10,151.063,55.0,68.0,0.811,80.256,145.0,0.462,,False,
+sub-pt10 run-03,sub-pt10,103.664,55.0,69.0,0.877,74.094,175.0,0.923,106.005,True,
+sub-pt11 run-01,sub-pt11,56.12,78.0,74.0,0.907,78.297,0.0,0.0,,False,
+sub-pt11 run-02,sub-pt11,107.87,78.0,77.0,0.728,98.84,25.0,0.082,,False,
+sub-pt11 run-03,sub-pt11,100.05,70.0,78.0,0.989,77.847,88.0,0.341,,False,
+sub-pt11 run-04,sub-pt11,98.9,70.0,82.0,0.981,82.545,87.0,0.217,,False,
+sub-pt12 run-01,sub-pt12,240.405,54.0,79.0,0.984,79.251,340.0,0.999,84.678,True,
+sub-pt12 run-02,sub-pt12,503.595,54.0,86.0,0.989,85.935,730.0,0.999,86.93,True,
+sub-pt13 run-01,sub-pt13,9.2,117.0,74.0,0.986,74.018,11.0,0.887,73.556,False,
+sub-pt13 run-02,sub-pt13,9.43,117.0,74.0,0.977,74.756,12.0,0.917,76.301,False,
+sub-pt13 run-03,sub-pt13,8.51,117.0,67.0,0.981,67.27,10.0,0.892,71.165,False,
+sub-pt13 run-04,sub-pt13,9.66,117.0,96.0,0.994,95.527,15.0,0.888,97.925,False,
+sub-pt14 run-01,sub-pt14,114.818,59.0,68.0,0.979,68.467,196.0,0.999,102.051,True,
+sub-pt14 run-02,sub-pt14,115.566,59.0,66.0,0.981,66.234,154.0,0.657,106.638,True,
+sub-pt14 run-03,sub-pt14,83.776,59.0,64.0,0.981,64.245,116.0,0.62,111.998,True,
+sub-pt15 run-01,sub-pt15,118.215,71.0,66.0,0.989,65.731,269.0,0.977,137.669,True,
+sub-pt15 run-02,sub-pt15,857.142,71.0,68.0,0.994,67.401,1454.0,0.982,102.556,True,
+sub-pt15 run-03,sub-pt15,,,,,,,,,False,no clear seizure end
+sub-pt15 run-04,sub-pt15,226.44,71.0,97.0,0.992,96.763,485.0,0.994,128.743,True,
+sub-pt16 run-01,sub-pt16,246.973,46.0,58.0,0.987,57.774,344.0,0.994,83.809,True,
+sub-pt16 run-02,sub-pt16,113.678,46.0,63.0,0.988,62.73,163.0,0.987,86.59,True,
+sub-pt16 run-03,sub-pt16,94.061,46.0,61.0,0.973,60.608,117.0,0.988,74.889,True,
+sub-pt17 run-01,sub-pt17,,,,,,,,,False,no clear seizure start
+sub-pt17 run-02,sub-pt17,132.06,44.0,28.0,0.04,,1.0,0.0,,False,
+sub-pt17 run-03,sub-pt17,,,,,,,,,False,no clear seizure start
+sub-pt2 run-01,sub-pt2,98.84,62.0,70.0,0.781,76.872,165.0,0.926,102.945,True,
+sub-pt2 run-02,sub-pt2,144.024,62.0,77.0,0.967,77.58,180.0,0.538,109.225,True,
+sub-pt2 run-03,sub-pt2,596.923,62.0,70.0,0.984,70.117,930.0,0.993,93.59,True,
+sub-pt3 run-01,sub-pt3,86.85,97.0,66.0,0.988,65.761,138.0,0.92,98.374,True,
+sub-pt3 run-02,sub-pt3,129.375,97.0,59.0,0.987,58.747,195.0,0.674,119.112,True,
+sub-pt6 run-01,sub-pt6,107.757,80.0,58.0,0.91,60.428,79.0,0.386,,False,
+sub-pt6 run-02,sub-pt6,124.642,80.0,71.0,0.909,73.71,165.0,0.586,125.748,True,
+sub-pt6 run-03,sub-pt6,163.631,80.0,59.0,0.943,60.457,102.0,0.315,,False,
+sub-pt7 run-01,sub-pt7,30.962,94.0,72.0,0.988,71.877,44.0,0.763,99.077,False,
+sub-pt7 run-02,sub-pt7,63.568,94.0,64.0,0.893,63.837,35.0,0.303,,False,
+sub-pt7 run-03,sub-pt7,61.924,94.0,66.0,0.975,66.679,29.0,0.267,,False,
+sub-pt8 run-01,sub-pt8,93.613,59.0,37.0,0.966,49.976,27.0,0.243,,False,
+sub-pt8 run-02,sub-pt8,85.275,59.0,40.0,0.98,53.415,33.0,0.277,,False,
+sub-pt8 run-03,sub-pt8,89.065,59.0,49.0,0.973,66.175,26.0,0.127,,False,
+sub-umf001 run-01,sub-umf001,31.0,76.0,64.0,0.504,87.25,19.0,0.059,,False,
+sub-umf002 run-01,sub-umf002,51.0,68.0,,,,,,,False,recording is empty or cut short
+sub-umf003 run-01,sub-umf003,72.0,70.0,,,,,,,False,recording is empty or cut short
+sub-umf004 run-01,sub-umf004,51.0,0.0,,,,,,,False,recording is empty or cut short
+sub-umf005 run-01,sub-umf005,,,,,,,,,False,no ecg channel
+sub-ummc001 run-01,sub-ummc001,,,,,,,,,False,no ecg channel
+sub-ummc001 run-02,sub-ummc001,,,,,,,,,False,no ecg channel
+sub-ummc001 run-03,sub-ummc001,,,,,,,,,False,no ecg channel
+sub-ummc002 run-01,sub-ummc002,51.0,49.0,100.0,0.982,100.836,118.0,0.99,139.067,True,
+sub-ummc002 run-02,sub-ummc002,184.0,49.0,67.0,0.989,81.706,358.0,0.994,117.146,True,
+sub-ummc002 run-03,sub-ummc002,205.0,49.0,10.0,0.887,76.126,376.0,0.967,111.657,False,
+sub-ummc003 run-01,sub-ummc003,99.002,45.0,75.0,0.969,76.334,137.0,0.994,82.916,True,
+sub-ummc003 run-02,sub-ummc003,92.002,45.0,54.0,0.979,70.631,126.0,0.991,82.264,True,
+sub-ummc003 run-03,sub-ummc003,144.0,45.0,59.0,0.795,70.09,90.0,0.283,,False,
+sub-ummc004 run-01,sub-ummc004,,,,,,,,,False,no ecg channel
+sub-ummc004 run-02,sub-ummc004,,,,,,,,,False,no ecg channel
+sub-ummc004 run-03,sub-ummc004,,,,,,,,,False,no ecg channel
+sub-ummc005 run-01,sub-ummc005,121.0,48.0,48.0,0.957,62.7,115.0,0.505,105.964,False,
+sub-ummc005 run-02,sub-ummc005,153.0,48.0,61.0,0.972,61.756,91.0,0.321,,False,
+sub-ummc006 run-01,sub-ummc006,32.999,52.0,84.0,0.96,106.801,59.0,0.877,114.035,True,
+sub-ummc006 run-02,sub-ummc006,32.999,52.0,38.0,0.961,85.579,63.0,0.97,114.304,False,
+sub-ummc006 run-03,sub-ummc006,22.997,52.0,32.0,0.935,90.404,38.0,0.973,99.182,False,
+sub-ummc007 run-01,sub-ummc007,213.0,30.0,66.0,0.985,65.997,294.0,0.971,84.098,True,
+sub-ummc007 run-02,sub-ummc007,105.0,30.0,71.0,0.953,70.298,153.0,0.963,89.01,True,
+sub-ummc007 run-03,sub-ummc007,228.0,30.0,58.0,0.978,58.28,185.0,0.523,70.99,True,
+sub-ummc008 run-01,sub-ummc008,,,,,,,,,False,no ecg channel
+sub-ummc008 run-02,sub-ummc008,186.0,50.0,40.0,0.93,47.147,245.0,0.956,80.278,False,
+sub-ummc008 run-03,sub-ummc008,129.999,50.0,59.0,0.977,59.36,179.0,0.741,102.206,True,
+sub-ummc009 run-01,sub-ummc009,87.0,45.0,86.0,0.986,86.236,136.0,0.995,93.617,True,
+sub-ummc009 run-02,sub-ummc009,24.0,45.0,73.0,0.989,72.82,30.0,0.943,76.889,False,
+sub-ummc009 run-03,sub-ummc009,100.0,45.0,83.0,0.985,83.247,168.0,0.993,100.936,True,
