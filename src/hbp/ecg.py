@@ -27,13 +27,22 @@ def get_ecg(raw: mne.io.BaseRaw, ch_pos: str = "EKG1", ch_neg: str = "EKG2") -> 
     return data[0] - data[1]
 
 
-def fix_polarity(ecg: np.ndarray, sfreq: float) -> tuple[np.ndarray, bool]:
+def fix_polarity(ecg: np.ndarray, sfreq: float, t_ref: tuple[float, float] | None = None) -> tuple[np.ndarray, bool]:
     """flip the ecg if its main deflection points down (leads wired the other way).
 
     returns (signal, was_inverted). the r-peak detector expects upward spikes.
+    in every 2 s block, which holds at least one beat, we take the point furthest from zero.
+    if most of those points are negative, the ecg is upside down.
+    t_ref (start, end in seconds) limits the check to a calm stretch, away from seizure noise.
+    neurokit has the same check, but it needs about 5 gb of memory for a 5-minute recording.
     """
-    fixed, inverted = nk.ecg_invert(ecg, sampling_rate=sfreq)
-    return np.asarray(fixed), bool(inverted)
+    a, b = (0, len(ecg)) if t_ref is None else (int(t_ref[0] * sfreq), int(t_ref[1] * sfreq))
+    calm = nk.ecg_clean(ecg[a:b], sampling_rate=int(round(sfreq)))
+    size = int(2.0 * sfreq)
+    blocks = calm[: len(calm) // size * size].reshape(-1, size)
+    furthest = blocks[np.arange(len(blocks)), np.abs(blocks).argmax(axis=1)]
+    inverted = bool(np.median(furthest) < 0)
+    return (-ecg if inverted else ecg), inverted
 
 
 def qrs_band(ecg: np.ndarray, sfreq: float) -> np.ndarray:

@@ -3,7 +3,7 @@ import neurokit2 as nk
 import numpy as np
 import pytest
 
-from hbp.ecg import GOOD_BEAT, beat_quality, detect_r_peaks, hrv_in_window
+from hbp.ecg import GOOD_BEAT, beat_quality, detect_r_peaks, fix_polarity, hrv_in_window
 
 SFREQ = 1000.0
 
@@ -49,3 +49,11 @@ def test_odd_beats_do_not_raise_rmssd(ecg):
     assert (score2[near] < GOOD_BEAT).all()
     after = hrv_in_window(peaks2, score2, SFREQ, 0, 60)["RMSSD_ms"]
     assert after == pytest.approx(before, rel=0.25)
+
+
+def test_upside_down_ecg_is_flipped_back(ecg):
+    clean = ecg[:60_000]
+    same, flipped = fix_polarity(clean, SFREQ)
+    assert not flipped and np.array_equal(same, clean)
+    back, flipped = fix_polarity(-clean, SFREQ)
+    assert flipped and np.array_equal(back, clean)
