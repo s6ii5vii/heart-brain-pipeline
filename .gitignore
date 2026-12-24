@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- heart-brain-pipeline ---
+outputs/
+data/
+mne_data/
+*.eeg
+*.vhdr
+*.vmrk
+*.edf
+*.fif
