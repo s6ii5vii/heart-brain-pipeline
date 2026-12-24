@@ -8,6 +8,7 @@ pip install -r requirements.txt
 python scripts/run-pt1.py
 python scripts/run-hep.py
 python scripts/heart-rate-change.py
+python scripts/run-hep-all.py
 python -m pytest
 ```
 
@@ -18,7 +19,17 @@ python -m pytest
 - [x] Step 1: heart rate and heart-rate variability before, during and after a seizure. Each beat is compared with the patient's own normal beat, and a window is left empty when less than half of it has a readable ECG.
 - [x] Step 2: heartbeat-evoked potentials (HEP), the brain's response to each heartbeat, tested against averages around fake heartbeats and checked for leaked ECG and for the pulse.
 - [x] Step 3: find every seizure in the dataset with a readable ECG (`scripts/find-clean-ecg.py`, result in `tables/clean-ecg.csv`) and compare heart rate before and during, across patients.
-- [ ] Step 4: heartbeat-evoked potentials in all usable seizures.
+- [x] Step 4: heartbeat-evoked potentials in all 32 usable seizures (`scripts/run-hep-all.py`, result in `tables/hep-by-patient.csv`).
+- [ ] Step 5: does the heart speed up before, at or after the start of the seizure in the brain?
+
+## What step 4 found across patients
+
+The rules were fixed before the results were seen.
+
+- No clear HEP. Of 775 electrode pairs in 16 patients, 75 follow the heartbeat more than chance, but 65 of them do so too early to be a response. They are most likely the pulse or leaked ECG.
+- Of the 10 left, 4 pairs in 2 patients (sub-pt14 and sub-ummc007) also show up in another recording of the same patient. They are small and their shape varies between recordings. The dataset has no electrode positions, so we cannot check whether they sit where a HEP is expected, and a weak pulse cannot be ruled out.
+- No sign that the response changes during the seizure (11 patients, beats matched for spacing, Wilcoxon p = 0.58, no pair above chance). This does not show that nothing changes: in a typical pair only a change of about 52 µV or more would have been visible, which is larger than most of the possible responses themselves.
+- Practical lesson: in recordings made directly on the brain, most signals locked to the heartbeat are not brain responses. Check for signals that start too early before reporting a HEP.
 
 ## What step 3 found across patients
 
