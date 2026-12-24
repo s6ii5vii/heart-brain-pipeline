@@ -15,11 +15,12 @@ EARLY_S = (-0.2, 0.05)    # too early for the brain to have answered this heartb
 REJECT = 4.0              # drop a piece this many times larger than the pair's typical piece
 
 
-def bipolar_pairs(names: list[str], grid: str = "G", grid_width: int = 8) -> list[tuple[str, str]]:
+def bipolar_pairs(names: list[str], row_length: int = 8) -> list[tuple[str, str]]:
     """neighbouring electrodes on the same strip or grid row, e.g. ("ATT1", "ATT2").
 
     pairs never cross from one strip to another, never jump over a missing or bad
-    electrode, and never wrap from the end of one grid row to the start of the next.
+    electrode, and never wrap from the end of one grid row to the start of the next
+    (grids in this dataset are numbered in rows of 8, so 8 and 9 are not neighbours).
     """
     have, pairs = set(names), []
     for name in names:
@@ -27,7 +28,7 @@ def bipolar_pairs(names: list[str], grid: str = "G", grid_width: int = 8) -> lis
         if not found:
             continue
         strip, number = found[1], int(found[2])
-        if strip == grid and number % grid_width == 0:
+        if number % row_length == 0:
             continue
         other = f"{strip}{number + 1}"
         if other in have:
@@ -36,12 +37,16 @@ def bipolar_pairs(names: list[str], grid: str = "G", grid_width: int = 8) -> lis
 
 
 def prepare(signal: np.ndarray, sfreq: float) -> np.ndarray:
-    """filter to band_hz and thin to rate_hz. works on one signal or many (rows)."""
+    """filter to band_hz and thin to rate_hz. works on one signal or many (rows).
+
+    some headers round the sampling rate (499.75 instead of 500 hz), so a rate within
+    0.5 % of a multiple of rate_hz is accepted.
+    """
     out = mne.filter.filter_data(np.atleast_2d(signal).astype(float), sfreq, *BAND_HZ, verbose="ERROR")
     step = sfreq / RATE_HZ
-    if step != int(step):
+    if abs(step - round(step)) > 0.005 * step or round(step) < 1:
         raise ValueError(f"{sfreq} Hz cannot be thinned evenly to {RATE_HZ} Hz")
-    return out[:, :: int(step)]
+    return out[:, :: round(step)]
 
 
 def subtract_neighbours(signals: np.ndarray, names: list[str], pairs: list[tuple[str, str]]) -> np.ndarray:
@@ -147,3 +152,39 @@ def ecg_likeness(mean: np.ndarray, ecg_mean: np.ndarray, window_s: tuple[float, 
     t = epoch_times()
     w = (t >= window_s[0]) & (t <= window_s[1])
     return np.array([np.corrcoef(m[w], ecg_mean[w])[0, 1] for m in mean])
+
+
+def match_beats(before_rr: np.ndarray, during_rr: np.ndarray, tolerance_ms: float = 75.0) -> tuple[np.ndarray, np.ndarray]:
+    """pick beats before and during the seizure that have the same spacing.
+
+    each row holds the interval before and after one beat (ms). a faster heart brings the
+    next beat, its ecg and its pulse closer, which changes the average even if the brain
+    does nothing. so every beat is paired with the most similar unused beat from the other
+    side, and dropped if either interval differs by more than tolerance_ms.
+    returns the row numbers of the matched beats, in the same order on both sides.
+    """
+    if not len(before_rr) or not len(during_rr):
+        return np.array([], int), np.array([], int)
+    gap = np.abs(before_rr[:, None, :] - during_rr[None, :, :]).max(axis=2)
+    order = np.dstack(np.unravel_index(np.argsort(gap, axis=None), gap.shape))[0]
+    used_b, used_d, out = set(), set(), []
+    for b, d in order:
+        if gap[b, d] > tolerance_ms:
+            break
+        if b not in used_b and d not in used_d:
+            used_b.add(b)
+            used_d.add(d)
+            out.append((b, d))
+    out = np.array(sorted(out), int).reshape(-1, 2)
+    return out[:, 0], out[:, 1]
+
+
+def locked_power(mean: np.ndarray, fake: np.ndarray, window_s: tuple[float, float]) -> np.ndarray:
+    """how strongly each signal follows the heart in window_s, with chance taken off (uv squared).
+
+    an average of random noise still has some size, and more of it in a noisy recording.
+    the fake beats measure that size, so it can be subtracted. 0 = no response.
+    """
+    t = epoch_times()
+    w = (t >= window_s[0] - 1e-9) & (t <= window_s[1] + 1e-9)
+    return (mean[:, w] ** 2).mean(axis=1) - (fake[:, :, w] ** 2).mean(axis=(0, 2))

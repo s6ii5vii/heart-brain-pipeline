@@ -9,7 +9,9 @@ from hbp.hep import (
     bipolar_pairs,
     compare_to_fake,
     heartbeat_locked,
+    locked_power,
     locked_too_early,
+    match_beats,
     similarity,
     subtract_neighbours,
 )
@@ -71,3 +73,26 @@ def test_pulse_on_one_electrode_is_flagged(made_up):
     with_a5 = np.array(["A5" in pair for pair in pairs])
     assert above[with_a5].all()  # it does pass the first check ...
     assert early[with_a5].all()  # ... and the pulse check catches it
+
+
+def test_matched_beats_have_the_same_spacing():
+    rng = np.random.default_rng(0)
+    before = rng.normal(850, 60, (80, 2))
+    during = rng.normal(700, 90, (200, 2))
+    b, d = match_beats(before, during)
+    assert len(b) == len(d) > 20
+    assert len(set(b)) == len(b) and len(set(d)) == len(d)
+    assert np.abs(before[b] - during[d]).max() <= 75
+    assert match_beats(before, before - 500)[0].size == 0
+
+
+def test_locked_power_is_zero_for_noise_and_right_for_a_response(made_up):
+    signals, beats = made_up
+    pairs = bipolar_pairs(NAMES)
+    res = heartbeat_locked(subtract_neighbours(signals, NAMES, pairs), beats, n_fake=200)
+    power = locked_power(res["mean"], res["fake"], HEP_S)
+    t = np.arange(HEP_S[0], HEP_S[1] + 1e-9, 1 / RATE_HZ)
+    true_power = np.mean((20 * np.exp(-0.5 * ((t - 0.3) / 0.04) ** 2)) ** 2)
+    with_a3 = np.array(["A3" in pair for pair in pairs])
+    assert power[with_a3] == pytest.approx(true_power, rel=0.35)
+    assert np.abs(power[~with_a3]).max() < 0.1 * true_power
