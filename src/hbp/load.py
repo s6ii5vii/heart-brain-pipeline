@@ -73,3 +73,22 @@ def seizure_times(events_tsv: Path | str) -> tuple[float, float]:
     if ends.empty:
         raise ValueError("no clear seizure end")
     return onset, float(ends.iloc[0])
+
+
+BRAIN_START = re.compile(r"\bonset\b|\beeg sz start\b|^start$|\belectrographic ons", re.IGNORECASE)
+NOT_BRAIN_START = re.compile(r"clinical|poss|\?", re.IGNORECASE)
+
+
+def brain_onset(events_tsv: Path | str) -> float:
+    """time (s) when the seizure starts in the brain signal, for questions about timing.
+
+    stricter than seizure_times. it leaves out labels that may be seconds off:
+    "sz event" (johns hopkins; it seems to mark a button press, and the brain onset is
+    sometimes labelled later), a bare "sz", "clinical onset" and anything with a "?".
+    """
+    ev = pd.read_csv(events_tsv, sep="\t").sort_values("onset")
+    label = ev["trial_type"].astype(str).str.strip()
+    hits = ev.loc[label.map(lambda x: bool(BRAIN_START.search(x)) and not NOT_BRAIN_START.search(x)), "onset"]
+    if hits.empty:
+        raise ValueError("no label that clearly marks the start in the brain")
+    return float(hits.iloc[0])
