@@ -9,6 +9,7 @@ python scripts/run-pt1.py
 python scripts/run-hep.py
 python scripts/heart-rate-change.py
 python scripts/run-hep-all.py
+python scripts/heart-rate-timing.py
 python -m pytest
 ```
 
@@ -20,7 +21,18 @@ python -m pytest
 - [x] Step 2: heartbeat-evoked potentials (HEP), the brain's response to each heartbeat, tested against averages around fake heartbeats and checked for leaked ECG and for the pulse.
 - [x] Step 3: find every seizure in the dataset with a readable ECG (`scripts/find-clean-ecg.py`, result in `tables/clean-ecg.csv`) and compare heart rate before and during, across patients.
 - [x] Step 4: heartbeat-evoked potentials in all 32 usable seizures (`scripts/run-hep-all.py`, result in `tables/hep-by-patient.csv`).
-- [ ] Step 5: does the heart speed up before, at or after the start of the seizure in the brain?
+- [x] Step 5: does the heart speed up before, at or after the start of the seizure in the brain? (`scripts/heart-rate-timing.py`, result in `tables/heart-rate-timing.csv`)
+
+## What step 5 found across patients
+
+The rules were fixed before the results were seen. 53 seizures from 21 patients could be used.
+
+- The heart usually follows the brain. The heart rate starts to rise a median of 12 seconds after the seizure starts in the brain (95 % confidence interval 8 to 18, 19 patients). In 41 of the 46 seizures with a rise, it came at or after the start.
+- Just before the start (10 to 3 seconds) the heart rate is slightly above usual: +2.2 beats per minute on average (Wilcoxon p = 0.010). Most of this comes from two patients, sub-pt11 and sub-pt15, whose heart rate rose early in 5 of their 6 seizures. Without them it is +0.8, too small to be useful.
+- In those two patients the seizure may have started somewhere the electrodes did not reach, or they may have woken up or moved. The recordings cannot tell us which.
+- 7 seizures in 3 patients show no clear rise. Four of them last less than 10 seconds.
+- The same rule run 40 seconds earlier, where nothing should happen, found a rise in 1 of 20 seizures.
+- Johns Hopkins recordings (sub-jh) are only used when the start in the brain is labelled. Their "SZ EVENT" label seems to mark a button press. Steps 3 and 4 use that label for two seizures of sub-jh102.
 
 ## What step 4 found across patients
 
